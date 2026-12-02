@@ -19,12 +19,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -119,18 +117,21 @@ private fun FileDetailsScreenContent(
          }
       }
 
-      var currentSlots by remember { mutableFloatStateOf(state.file.slots.toFloat()) }
       Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 16.dp)) {
-         Text(currentSlots.roundToInt().toString(), Modifier.defaultMinSize(minWidth = 30.dp))
+         val sliderState = rememberSliderState(
+            state.file.slots.toFloat(),
+            steps = SyncingFile.MAX_SLOTS - 2,
+            trackRange = 1f..SyncingFile.MAX_SLOTS.toFloat(),
+         )
+
+         Text(sliderState.value.roundToInt().toString(), Modifier.defaultMinSize(minWidth = 30.dp))
 
          Slider(
-            currentSlots,
+            sliderState,
             onValueChange = { newValue ->
-               currentSlots = newValue
+               sliderState.value = newValue
                editSlots(newValue.roundToInt())
             },
-            valueRange = 1f..SyncingFile.MAX_SLOTS.toFloat(),
-            steps = SyncingFile.MAX_SLOTS,
             modifier = Modifier.weight(1f)
          )
       }
