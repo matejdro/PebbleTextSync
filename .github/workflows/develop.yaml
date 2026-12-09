@@ -127,7 +127,7 @@ jobs:
       - name: Downgrade python to 3.13
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
         if: "${{ env.BUILD_WATCH == 'true' }}"
         # Sometimes SDK installation exits with exit code 1, but still succeeds. 
         # We can just ignore failures here, as watchapp build will fail anyway even if the SDK is faulty
